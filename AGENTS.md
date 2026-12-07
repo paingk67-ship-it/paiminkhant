@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the approved long-scrolling portfolio on the index route with semantic section anchors; the requested experience is explicitly a single page.
+- Keep owner-provided content and contact configuration in `src/data/portfolio.ts`, using null for missing destinations so unverified links and claims never appear.
+- Use the shared design-system controls and global semantic OKLCH tokens; this keeps the dark technical visual language and interaction states consistent.
+- Contact delivery uses only the owner-selected EmailJS browser integration after public configuration and recipient confirmation; no database or simulated delivery is permitted.
+- Treat the network diagram as a labeled conceptual illustration until the actual project topology is supplied; this prevents presenting invented project work.

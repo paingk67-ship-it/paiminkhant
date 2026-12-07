@@ -1,0 +1,29 @@
+import { describe, it, expect, vi } from "vitest";
+import { contactSchema, isContactConfigured, sendContact, projects, profile } from "@/data/portfolio";
+
+describe("Owner approval and contact rules", () => {
+  it("keeps owner destinations absent until supplied", () => {
+    expect(profile).toEqual({ githubUrl: null, linkedinUrl: null, email: null, cvUrl: null });
+  });
+  it("uses the supplied Packet Tracer project without invented outcomes or technologies", () => {
+    expect(projects[0]?.title).toBe("Large-Scale Network Infrastructure");
+    expect(projects[0]?.technologies).toEqual(["Cisco Packet Tracer"]);
+    expect(projects[0]?.details).toBeNull();
+    expect(projects[0]?.image).toBeNull();
+  });
+  it("never sends without EmailJS configuration", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    await expect(sendContact({ name: "Test visitor", email: "visitor@example.com", message: "Network opportunity", website: "" }, null)).rejects.toThrow("has not been sent");
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+  it("requires confirmed recipient and complete public configuration", () => {
+    expect(isContactConfigured({ serviceId: "service", templateId: "template", publicKey: "public", recipientConfirmed: false })).toBe(false);
+    expect(isContactConfigured({ serviceId: "", templateId: "template", publicKey: "public", recipientConfirmed: true })).toBe(false);
+    expect(isContactConfigured({ serviceId: "service", templateId: "template", publicKey: "public", recipientConfirmed: true })).toBe(true);
+  });
+  it("rejects invalid email, empty required fields, and honeypot submissions", () => {
+    expect(contactSchema.safeParse({ name: "", email: "invalid", message: "", website: "" }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: "Visitor", email: "visitor@example.com", message: "Hello", website: "spam" }).success).toBe(false);
+  });
+});

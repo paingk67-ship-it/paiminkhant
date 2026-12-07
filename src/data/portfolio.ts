@@ -1,0 +1,56 @@
+import { z } from "zod";
+
+export interface Project {
+  id: string;
+  title: string;
+  summary: string;
+  technologies: string[];
+  image: string | null;
+  githubUrl: string | null;
+  demoUrl: string | null;
+  details: string | null;
+}
+
+// Owner-supplied destinations only. Null means not yet provided.
+export const profile: {
+  githubUrl: string | null;
+  linkedinUrl: string | null;
+  email: string | null;
+  cvUrl: string | null;
+} = { githubUrl: null, linkedinUrl: null, email: null, cvUrl: null };
+
+export const projects: Project[] = [{
+  id: "packet-tracer-infrastructure",
+  title: "Large-Scale Network Infrastructure",
+  summary: "A hands-on network infrastructure design project built in Cisco Packet Tracer.",
+  technologies: ["Cisco Packet Tracer"],
+  image: null,
+  githubUrl: null,
+  demoUrl: null,
+  details: null,
+}];
+
+export const contactSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name.").max(100),
+  email: z.string().trim().email("Please enter a valid email address.").max(255),
+  message: z.string().trim().min(1, "Please enter a message.").max(1000),
+  website: z.string().max(0, "Unable to send this message."),
+});
+export type ContactValues = z.infer<typeof contactSchema>;
+export type EmailConfig = { serviceId: string; templateId: string; publicKey: string; recipientConfirmed: boolean };
+// Populate only after the owner confirms the intended recipient and EmailJS template.
+export const emailConfig: EmailConfig | null = null;
+export function isContactConfigured(config: EmailConfig | null): config is EmailConfig {
+  return Boolean(config?.serviceId.trim() && config.templateId.trim() && config.publicKey.trim() && config.recipientConfirmed);
+}
+export async function sendContact(values: ContactValues, config: EmailConfig | null): Promise<void> {
+  const validated = contactSchema.parse(values);
+  if (!isContactConfigured(config)) throw new Error("Email delivery is not configured yet. Your message has not been sent.");
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ service_id: config.serviceId, template_id: config.templateId, user_id: config.publicKey,
+      template_params: { from_name: validated.name, reply_to: validated.email, message: validated.message } }),
+  });
+  if (!response.ok) throw new Error("Your message could not be sent. Please try again later.");
+}
