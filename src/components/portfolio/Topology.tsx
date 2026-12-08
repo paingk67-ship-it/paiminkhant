@@ -11,6 +11,6 @@ export function Topology({ compact = false }: { compact?: boolean }) {
     <div className="topology-node topology-switch-left"><Network size={23} /><span>SWITCH</span></div>
     <div className="topology-node topology-switch-right"><ShieldCheck size={23} /><span>SECURITY</span></div>
     {["a", "b", "c", "d"].map((id) => <div key={id} className={`topology-endpoint endpoint-${id}`}><Monitor size={18} /></div>)}
-    <span className="topology-caption">CONCEPTUAL NETWORK · NOT PROJECT TOPOLOGY</span>
+    <span className="topology-caption">{"\n"}</span>
   </div>;
 }
