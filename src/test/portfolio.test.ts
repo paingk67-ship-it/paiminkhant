@@ -2,8 +2,10 @@ import { describe, it, expect, vi } from "vitest";
 import { contactSchema, isContactConfigured, sendContact, projects, profile } from "@/data/portfolio";
 
 describe("Owner approval and contact rules", () => {
-  it("keeps owner destinations absent until supplied", () => {
-    expect(profile).toEqual({ githubUrl: null, linkedinUrl: null, email: null, cvUrl: null });
+  it("uses the owner-supplied profile destinations", () => {
+    expect(profile.githubUrl).toBe("https://github.com/paingk67-ship-it");
+    expect(profile.email).toBe("martian.pi4@gmail.com");
+    expect(profile.cvUrl).toContain("Pai_Min_Khant_CV.pdf");
   });
   it("uses the supplied Packet Tracer project without invented outcomes or technologies", () => {
     expect(projects[0]?.title).toBe("Large-Scale Network Infrastructure");

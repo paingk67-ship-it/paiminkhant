@@ -7,6 +7,7 @@ import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Topology } from "@/components/portfolio/Topology";
 import { profile, projects } from "@/data/portfolio";
 import cover from "@/assets/network-room.png.asset.json";
+import portrait from "@/assets/ko-paing-portrait.jpg.asset.json";
 
 const title = "KO Paing — Aspiring Network Engineer | Paing Min Khant";
 const description = "Explore Paing Min Khant’s hands-on Cisco networking practice, infrastructure project, and journey toward an entry-level Network Engineer role.";
@@ -25,7 +26,7 @@ const pillars = [
   { number: "03", icon: Workflow, title: "Network Automation & Cloud", copy: "Developing familiarity with automation concepts and cloud networking to understand how modern infrastructure can be managed efficiently.", level: "CURRENTLY DEVELOPING" },
 ];
 function Brand() { return <span className="brand"><span className="brand-mark"><Network size={27} strokeWidth={1.6} /></span><span>KO Paing<span className="brand-dot">.</span></span></span>; }
-function CvButton() { return <div className="cv-group">{profile.cvUrl ? <Button asChild variant="portfolio" className="hero-button"><a href={profile.cvUrl} download><Download />Download My CV</a></Button> : <Button disabled variant="portfolio" className="hero-button"><Download />Download My CV</Button>}{!profile.cvUrl && <span className="cv-caption">CV coming soon</span>}</div>; }
+function CvButton() { return <div className="cv-group">{profile.cvUrl ? <Button asChild variant="portfolio" className="hero-button"><a href={profile.cvUrl} download="Pai_Min_Khant_CV.pdf"><Download />Download My CV</a></Button> : <Button disabled variant="portfolio" className="hero-button"><Download />Download My CV</Button>}{!profile.cvUrl && <span className="cv-caption">CV coming soon</span>}</div>; }
 function Social({ type }: { type: "github" | "linkedin" }) {
   const url = type === "github" ? profile.githubUrl : profile.linkedinUrl;
   const Icon = type === "github" ? Github : Linkedin;
@@ -52,6 +53,7 @@ function Index() {
       <section id="home" className="hero" aria-labelledby="hero-name">
         <img className="hero-image" src={cover.url} alt="An empty network server room with detailed racks and subtle blue lighting" fetchPriority="high" />
         <div className="page-width hero-inner">
+          <figure className="hero-portrait"><span className="portrait-frame"><img src={portrait.url} alt="Portrait of Paing Min Khant (KO Paing)" /></span><figcaption><span className="status-dot" />PAING MIN KHANT · NETWORK ENGINEER</figcaption></figure>
           <p className="eyebrow">Aspiring Network Engineer · Entry-Level</p>
           <h1 id="hero-name">KO Paing<span className="brand-dot">.</span></h1>
           <h2>Building networks that<br className="hidden sm:block" /> keep the world <span>connected.</span></h2>

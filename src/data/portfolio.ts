@@ -1,4 +1,5 @@
 import { z } from "zod";
+import cvAsset from "@/assets/Pai_Min_Khant_CV.pdf.asset.json";
 
 export interface Project {
   id: string;
@@ -17,7 +18,12 @@ export const profile: {
   linkedinUrl: string | null;
   email: string | null;
   cvUrl: string | null;
-} = { githubUrl: null, linkedinUrl: null, email: null, cvUrl: null };
+} = {
+  githubUrl: "https://github.com/paingk67-ship-it",
+  linkedinUrl: "https://www.linkedin.com/in/pai-min-khant-64123144a",
+  email: "martian.pi4@gmail.com",
+  cvUrl: cvAsset.url,
+};
 
 export const projects: Project[] = [{
   id: "packet-tracer-infrastructure",
@@ -39,7 +45,7 @@ export const contactSchema = z.object({
 export type ContactValues = z.infer<typeof contactSchema>;
 export type EmailConfig = { serviceId: string; templateId: string; publicKey: string; recipientConfirmed: boolean };
 // Populate only after the owner confirms the intended recipient and EmailJS template.
-export const emailConfig: EmailConfig | null = null;
+export const emailConfig: EmailConfig | null = { serviceId: "service_jo8tcou", templateId: "template_i5re5mj", publicKey: "0SAZOX3iDMuwb1zUt", recipientConfirmed: true };
 export function isContactConfigured(config: EmailConfig | null): config is EmailConfig {
   return Boolean(config?.serviceId.trim() && config.templateId.trim() && config.publicKey.trim() && config.recipientConfirmed);
 }
