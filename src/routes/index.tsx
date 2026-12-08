@@ -7,7 +7,6 @@ import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Topology } from "@/components/portfolio/Topology";
 import { profile, projects, languages } from "@/data/portfolio";
 import cover from "@/assets/network-room.png.asset.json";
-import portrait from "@/assets/ko-paing-portrait.jpg.asset.json";
 
 const title = "KO Paing — Aspiring Network Engineer | Paing Min Khant";
 const description = "Explore Paing Min Khant’s hands-on Cisco networking practice, infrastructure project, and journey toward a Network Engineer role.";
@@ -53,7 +52,7 @@ function Index() {
       <section id="home" className="hero" aria-labelledby="hero-name">
         <img className="hero-image" src={cover.url} alt="An empty network server room with detailed racks and subtle blue lighting" fetchPriority="high" />
         <div className="page-width hero-inner">
-          <figure className="hero-portrait"><span className="portrait-frame"><img src={portrait.url} alt="Portrait of Paing Min Khant (KO Paing)" /></span><figcaption><span className="status-dot" />PAING MIN KHANT · ASPIRING NETWORK ENGINEER</figcaption></figure>
+          <figure className="hero-portrait"><span className="portrait-frame"><img src="/images/kopaing.jpg" alt="Portrait of Paing Min Khant (KO Paing)" /></span><figcaption><span className="status-dot" />PAING MIN KHANT · ASPIRING NETWORK ENGINEER</figcaption></figure>
           <p className="eyebrow">Aspiring Network Engineer · Cisco & Infrastructure</p>
           <h1 id="hero-name">KO Paing<span className="brand-dot">.</span></h1>
           <h2>Building networks that<br className="hidden sm:block" /> keep the world <span>connected.</span></h2>
