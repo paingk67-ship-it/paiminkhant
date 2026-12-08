@@ -20,7 +20,7 @@ export const profile: {
   cvUrl: string | null;
 } = {
   githubUrl: "https://github.com/paingk67-ship-it",
-  linkedinUrl: "https://www.linkedin.com/in/pai-min-khant-64123144a",
+  linkedinUrl: "https://www.linkedin.com/in/pai-min-khant-64123",
   email: "martian.pi4@gmail.com",
   cvUrl: cvAsset.url,
 };
@@ -35,6 +35,19 @@ export const projects: Project[] = [{
   demoUrl: null,
   details: null,
 }];
+
+export interface Language {
+  name: string;
+  level: string;
+  proficiency: number;
+}
+
+// Owner-stated languages only; proficiency is a visual width, not a credential.
+export const languages: Language[] = [
+  { name: "English", level: "B2", proficiency: 0.66 },
+  { name: "Burmese", level: "Native", proficiency: 1 },
+  { name: "Chinese", level: "In progress", proficiency: 0.28 },
+];
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(100),

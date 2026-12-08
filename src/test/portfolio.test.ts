@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { contactSchema, isContactConfigured, sendContact, projects, profile } from "@/data/portfolio";
+import { contactSchema, isContactConfigured, sendContact, projects, profile, languages } from "@/data/portfolio";
 
 describe("Owner approval and contact rules", () => {
   it("uses the owner-supplied profile destinations", () => {
@@ -12,6 +12,13 @@ describe("Owner approval and contact rules", () => {
     expect(projects[0]?.technologies).toEqual(["Cisco Packet Tracer"]);
     expect(projects[0]?.details).toBeNull();
     expect(projects[0]?.image).toBeNull();
+  });
+  it("uses the owner-supplied LinkedIn destination", () => {
+    expect(profile.linkedinUrl).toBe("https://www.linkedin.com/in/pai-min-khant-64123");
+  });
+  it("shows only the owner-stated languages and levels", () => {
+    expect(languages.map(language => language.name)).toEqual(["English", "Burmese", "Chinese"]);
+    expect(languages.map(language => language.level)).toEqual(["B2", "Native", "In progress"]);
   });
   it("never sends without EmailJS configuration", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");

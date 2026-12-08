@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpRight, Download, Github, Linkedin, Mail, Menu, X, Network, ShieldCheck, Workflow, Globe2, Router, Cable, MoveRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Download, Github, Linkedin, Mail, Menu, X, Network, ShieldCheck, Workflow, Globe2, Router, Cable, MoveRight, Check, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Topology } from "@/components/portfolio/Topology";
-import { profile, projects } from "@/data/portfolio";
+import { profile, projects, languages } from "@/data/portfolio";
 import cover from "@/assets/network-room.png.asset.json";
 import portrait from "@/assets/ko-paing-portrait.jpg.asset.json";
 
@@ -74,6 +74,10 @@ function Index() {
       <section id="expertise" className="section"><div className="page-width">
         <div className="section-topline"><div><p className="eyebrow">02 / My foundations</p><h2 className="section-heading">A connected skill set.</h2></div><p className="section-copy">Built through curiosity. Strengthened through practice. Always evolving.</p></div>
         <div className="pillars">{pillars.map(pillar => <article key={pillar.number} className="pillar"><span className="pillar-number">{pillar.number}</span><pillar.icon className="pillar-icon" size={32} strokeWidth={1.4} /><h3>{pillar.title}</h3><p>{pillar.copy}</p><span className="small-tag"><span className="size-1 rounded-full bg-primary" />{pillar.level}</span></article>)}</div>
+        <div className="languages-panel">
+          <p className="languages-title"><Languages size={14} strokeWidth={1.6} />LANGUAGES</p>
+          <div className="languages-list">{languages.map(language => <div className="language-item" key={language.name}><div className="language-name"><strong>{language.name}</strong><small>{language.level}</small></div><span className="language-bar" aria-hidden="true"><i style={{ width: `${Math.round(language.proficiency * 100)}%` }} /></span></div>)}</div>
+        </div>
       </div></section>
       <section id="story" className="section story-section"><div className="page-width story-layout">
         <div><p className="eyebrow">03 / Behind the networks</p><h2 className="section-heading">A question that<br />connected my world.</h2><blockquote className="story-quote">“How can people communicate from one end of the world to the other without being physically connected?”</blockquote></div>
