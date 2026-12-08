@@ -187,3 +187,15 @@
 .hero-inner > .hero-portrait { animation: none; }
 @media (min-width: 1024px) { .hero-portrait { top: calc(50% - 230px); transform: none; } }
 .portrait-frame img { object-position: 72% center; }
+/* Circular portrait on the right */
+.portrait-frame { aspect-ratio: 1; border-radius: 9999px; padding: 7px; }
+.portrait-frame img { border-radius: 9999px; object-position: 78% 40%; }
+.hero-portrait figcaption { justify-content: center; }
+@media (min-width: 720px) { .hero-portrait { position: absolute; order: 0; right: max(40px, 6vw); top: calc(50% - 180px); width: clamp(200px, 24vw, 320px); margin: 0; } .hero-portrait figcaption { display: flex; } }
+@media (min-width: 720px) and (max-width: 1023px) { .hero-copy, .hero h2 { max-width: 52%; } }
+@media (max-width: 719px) { .hero-portrait { align-self: flex-end; width: 130px; } }
+.social-live { position: relative; display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); transition: color .2s; }
+.social-live:hover { color: var(--primary); }
+.live-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--primary); box-shadow: 0 0 0 0 var(--primary); animation: live-pulse 1.8s ease-out infinite; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 70%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
