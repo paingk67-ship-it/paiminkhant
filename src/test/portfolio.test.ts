@@ -14,7 +14,14 @@ describe("Owner approval and contact rules", () => {
     expect(projects[0]?.image).toBeNull();
   });
   it("uses the owner-supplied LinkedIn destination", () => {
-    expect(profile.linkedinUrl).toBe("https://www.linkedin.com/in/pai-min-khant-64123");
+    expect(profile.linkedinUrl).toBe("https://www.linkedin.com/in/pai-min-khant-64123144a");
+  });
+  it("lists the Network Monitoring System with its owner-supplied live demo", () => {
+    const netsight = projects.find(project => project.id === "netsight-network-monitoring");
+    expect(netsight?.title).toBe("Network Monitoring System");
+    expect(netsight?.demoUrl).toBe("https://netsight-network-mon-lhd8.bolt.host/");
+    expect(netsight?.technologies).toEqual(["Network monitoring"]);
+    expect(netsight?.details).toBeNull();
   });
   it("shows only the owner-stated languages and levels", () => {
     expect(languages.map(language => language.name)).toEqual(["English", "Burmese", "Chinese"]);

@@ -1,9 +1,11 @@
 import { z } from "zod";
 import cvAsset from "@/assets/Pai_Min_Khant_CV.pdf.asset.json";
+import netsightAsset from "@/assets/netsight-card.png.asset.json";
 
 export interface Project {
   id: string;
   title: string;
+  category: string;
   summary: string;
   technologies: string[];
   image: string | null;
@@ -20,7 +22,7 @@ export const profile: {
   cvUrl: string | null;
 } = {
   githubUrl: "https://github.com/paingk67-ship-it",
-  linkedinUrl: "https://www.linkedin.com/in/pai-min-khant-64123",
+  linkedinUrl: "https://www.linkedin.com/in/pai-min-khant-64123144a",
   email: "martian.pi4@gmail.com",
   cvUrl: cvAsset.url,
 };
@@ -28,11 +30,22 @@ export const profile: {
 export const projects: Project[] = [{
   id: "packet-tracer-infrastructure",
   title: "Large-Scale Network Infrastructure",
+  category: "NETWORK INFRASTRUCTURE / LEARNING PROJECT",
   summary: "A hands-on network infrastructure design project built in Cisco Packet Tracer.",
   technologies: ["Cisco Packet Tracer"],
   image: null,
   githubUrl: null,
   demoUrl: null,
+  details: null,
+}, {
+  id: "netsight-network-monitoring",
+  title: "Network Monitoring System",
+  category: "NETWORK MONITORING / LIVE DEMO",
+  summary: "NetSight, a network monitoring platform: live device health metrics, alerts, and role-based access in one console.",
+  technologies: ["Network monitoring"],
+  image: netsightAsset.url,
+  githubUrl: null,
+  demoUrl: "https://netsight-network-mon-lhd8.bolt.host/",
   details: null,
 }];
 
